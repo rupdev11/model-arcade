@@ -30,6 +30,7 @@
     <a href="#capabilities">Demos</a>
     <a href="#numbers">Tokens</a>
     <a href="#pipeline">Pipeline</a>
+    <a href="#openai">OpenAI</a>
     <a href="#note">Note</a>
   </nav>
   <a class="head-play" href="#play">
@@ -324,10 +325,61 @@
     </div>
   </section>
 
+
+  <!-- OPENAI MAP -->
+  <section class="openai" id="openai" aria-labelledby="oa-title">
+    <div class="section-head">
+      <p class="section-index" aria-hidden="true">04</p>
+      <h2 id="oa-title">The same six, in OpenAI terms</h2>
+      <p class="section-sub">If you are building on the OpenAI platform, each demo above has a real surface with a real name. Here is the map.</p>
+    </div>
+
+    <ol class="oa-list">
+      <li class="oa-row">
+        <p class="oa-num">01</p>
+        <h3>Write</h3>
+        <p class="oa-surface">Responses API</p>
+        <p class="oa-desc">Text in, text out, with conversation state, streaming and structured output handled by the endpoint.</p>
+      </li>
+      <li class="oa-row">
+        <p class="oa-num">02</p>
+        <h3>See</h3>
+        <p class="oa-surface">Image inputs</p>
+        <p class="oa-desc">Images travel inside the prompt. The model can describe them, read text in them or point at regions.</p>
+      </li>
+      <li class="oa-row">
+        <p class="oa-num">03</p>
+        <h3>Hear</h3>
+        <p class="oa-surface">Speech to text</p>
+        <p class="oa-desc">The Audio API transcribes a finished recording. The Realtime API does the same thing on a live stream.</p>
+      </li>
+      <li class="oa-row">
+        <p class="oa-num">04</p>
+        <h3>Draw</h3>
+        <p class="oa-surface">Images API</p>
+        <p class="oa-desc">Generate or edit a picture from a prompt. Text inside images and exact counts are still the weak spots.</p>
+      </li>
+      <li class="oa-row">
+        <p class="oa-num">05</p>
+        <h3>Think</h3>
+        <p class="oa-surface">Reasoning effort</p>
+        <p class="oa-desc">Reasoning models can spend more steps before answering. You pay in latency and tokens, not in magic.</p>
+      </li>
+      <li class="oa-row">
+        <p class="oa-num">06</p>
+        <h3>Act</h3>
+        <p class="oa-surface">Function calling</p>
+        <p class="oa-desc">The model returns a tool call instead of prose, your code runs it, and the result goes back into context.</p>
+      </li>
+    </ol>
+
+    <p class="oa-note">Names come from OpenAI's platform documentation and are used descriptively. This page is not affiliated with OpenAI, and it sends them nothing. <a href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer">Open the docs</a></p>
+  </section>
+
   <!-- PLAY -->
   <section class="play" id="play" aria-labelledby="play-title">
     <div class="play-inner">
-      <p class="section-index" aria-hidden="true">04</p>
+      <p class="section-index" aria-hidden="true">05</p>
       <h2 id="play-title" class="reveal-mask">Press the button. <em>Get a small machine dream.</em></h2>
       <p class="play-sub">One canned sample, assembled in your tab from parts. Nothing is sent anywhere, which is also a fair description of most magic tricks.</p>
       <div class="play-row">
@@ -348,7 +400,7 @@
   <section class="note" id="note" aria-labelledby="note-title">
     <div class="note-grid">
       <div>
-        <p class="section-index" aria-hidden="true">05</p>
+        <p class="section-index" aria-hidden="true">06</p>
         <h2 id="note-title">The honest note</h2>
         <p>This is a showcase, not a product. There is no model behind any of it: the text, detections, transcript, drawing and tool calls are written into the page, so the site stays fast, free and readable with the network off.</p>
         <p>What it does show is the shape of these systems: next token guesses, patch matching, spectra, noise removal, chains of steps and tool loops. Learn the shape and the marketing gets easier to read.</p>
