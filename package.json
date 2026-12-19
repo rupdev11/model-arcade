@@ -1,7 +1,7 @@
 {
   "name": "model-arcade",
   "version": "1.0.0",
-  "description": "Interactive 3D tour of what AI models can do",
+  "description": "A dark, quiet page about what AI models actually do, drawn live in the browser",
   "scripts": {
     "serve": "python3 -m http.server 8080"
   },
@@ -10,9 +10,6 @@
   "license": "MIT",
   "dependencies": {
     "three": "^0.170.0"
-  },
-  "devDependencies": {
-    "playwright-core": "^1.49.1"
   },
   "private": true
 }
