@@ -335,3 +335,8 @@ main,
   transform: scaleX(0);
   transform-origin: left;
 }
+
+@media (min-width: 1700px) {
+  :root { --max: 1400px; --gut: 72px; }
+  .section-head { grid-template-columns: 72px minmax(0, 1fr) minmax(0, 30rem); }
+}
