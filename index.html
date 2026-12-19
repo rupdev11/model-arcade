@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Model Arcade · a calm tour of what AI models can do</title>
+<meta name="description" content="Text, sight, sound, drawing, reasoning, tools. A hands-on tour of what AI models actually do, with every demo drawn live in your browser. No API keys, no calls, nothing hidden." />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Model Arcade" />
+<meta property="og:description" content="A calm tour of what AI models can do. Six live demos, drawn in your browser, no API calls." />
+<meta property="og:image" content="assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a class="skip" href="#capabilities">Skip to the demos</a>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head" id="head">
+  <a class="mark" href="#top" aria-label="Model Arcade, back to top">
+    <span class="mark-glyph" aria-hidden="true"></span>
+    <span class="mark-text">Model Arcade</span>
+  </a>
+  <nav class="head-nav" aria-label="Sections">
+    <a href="#capabilities">Demos</a>
+    <a href="#numbers">Tokens</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#note">Note</a>
+  </nav>
+  <a class="head-play" href="#play">
+    <span>Play</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero-field" id="field" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <h1 id="hero-title" class="decode" data-decode="What a model can do,">
+        <span class="line">What a model can do,</span>
+        <span class="line line-2"><em>and what it cannot.</em></span>
+      </h1>
+      <p class="lede">
+        Six small demos of language, sight, sound, drawing, reasoning and tool use.
+        Everything moves in your browser: no API keys, no requests, no curtain.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary magnetic" href="#capabilities">
+          <span class="btn-label">Start the tour</span>
+          <span class="btn-glow" aria-hidden="true"></span>
+        </a>
+        <a class="btn-quiet" href="#note">Read the honest note</a>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span class="scroll-hint"><span class="scroll-line" aria-hidden="true"></span>scroll to morph the field</span>
+      <span class="hero-meta">built with three.js, no framework</span>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="capabilities" id="capabilities" aria-labelledby="cap-title">
+    <div class="section-head">
+      <p class="section-index" aria-hidden="true">01</p>
+      <h2 id="cap-title" class="reveal-mask">Six things, one habit</h2>
+      <p class="section-sub">Each tab runs a tiny simulation of a real capability. They are canned on purpose, so you can watch the shape of the behaviour without a bill attached.</p>
+    </div>
+
+    <div class="cap-shell">
+      <div class="cap-nav" role="tablist" aria-label="Capabilities">
+        <span class="cap-pill" aria-hidden="true"></span>
+        <button class="cap-tab" role="tab" id="tab-write" aria-controls="p-write" aria-selected="true" data-key="write"><span class="toc-num">01</span>Write</button>
+        <button class="cap-tab" role="tab" id="tab-see" aria-controls="p-see" aria-selected="false" tabindex="-1" data-key="see"><span class="toc-num">02</span>See</button>
+        <button class="cap-tab" role="tab" id="tab-hear" aria-controls="p-hear" aria-selected="false" tabindex="-1" data-key="hear"><span class="toc-num">03</span>Hear</button>
+        <button class="cap-tab" role="tab" id="tab-draw" aria-controls="p-draw" aria-selected="false" tabindex="-1" data-key="draw"><span class="toc-num">04</span>Draw</button>
+        <button class="cap-tab" role="tab" id="tab-think" aria-controls="p-think" aria-selected="false" tabindex="-1" data-key="think"><span class="toc-num">05</span>Think</button>
+        <button class="cap-tab" role="tab" id="tab-act" aria-controls="p-act" aria-selected="false" tabindex="-1" data-key="act"><span class="toc-num">06</span>Act</button>
+      </div>
+
+      <div class="cap-stage">
+        <!-- WRITE -->
+        <article class="cap-panel is-active" id="p-write" role="tabpanel" aria-labelledby="tab-write" data-key="write">
+          <div class="panel-copy">
+            <p class="panel-kicker">Language</p>
+            <h3>It writes by guessing the next token, <em>then the next</em>.</h3>
+            <p>No plan, no paragraph in mind. One chunk of text at a time, each choice shaped by everything before it. That is why the first sentence feels confident and the tenth sometimes drifts.</p>
+            <ul class="panel-facts">
+              <li>Good at: drafts, rewrites, structure, tone.</li>
+              <li>Weak at: knowing when it is wrong.</li>
+            </ul>
+          </div>
+          <div class="panel-stage" data-demo="write">
+            <div class="stage-chrome">
+              <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+              <span class="chrome-title">completion, simulated</span>
+            </div>
+            <p class="stream" id="stream" aria-live="polite"></p>
+            <div class="stage-foot"><span>tokens</span><span class="tok-count" id="tokCount">0</span></div>
+          </div>
+        </article>
+
+        <!-- SEE -->
+        <article class="cap-panel" id="p-see" role="tabpanel" aria-labelledby="tab-see" data-key="see" hidden>
+          <div class="panel-copy">
+            <p class="panel-kicker">Vision</p>
+            <h3>An image becomes a grid of patches, <em>then a sentence</em>.</h3>
+            <p>The picture is cut into pieces, each piece turned into numbers, and the numbers compared against everything the model has seen. Boxes appear where the comparison holds.</p>
+            <ul class="panel-facts">
+              <li>Good at: objects, layouts, reading text in images.</li>
+              <li>Weak at: tiny details and precise counting.</li>
+            </ul>
+          </div>
+          <div class="panel-stage panel-stage--see" data-demo="see">
+            <svg class="see-scene" viewBox="0 0 420 300" role="img" aria-label="A drawn desk scene with a mug, a plant and a book, with three detection boxes appearing over them">
+              <defs>
+                <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1b241f"/><stop offset="1" stop-color="#121815"/>
+                </linearGradient>
+                <linearGradient id="mugGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e8a34e"/><stop offset="1" stop-color="#a96a28"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="300" rx="10" fill="url(#deskGrad)"/>
+              <path d="M0 224h420v76H0z" fill="#0d1310"/>
+              <path d="M0 224h420" stroke="#2a352f" stroke-width="1"/>
+              <!-- mug -->
+              <g>
+                <path d="M92 150h56v52a14 14 0 0 1-14 14h-28a14 14 0 0 1-14-14z" fill="url(#mugGrad)"/>
+                <path d="M148 162h10a14 14 0 0 1 0 28h-10" fill="none" stroke="#a96a28" stroke-width="6"/>
+                <ellipse cx="120" cy="150" rx="28" ry="8" fill="#2a1d0e"/>
+                <path class="steam" d="M112 138c-6-10 4-14-1-24M126 138c-6-10 4-14-1-24" fill="none" stroke="#6f7e74" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- plant -->
+              <g>
+                <path d="M320 150c0-34 18-52 30-58" fill="none" stroke="#41564a" stroke-width="2"/>
+                <path d="M300 152c10-30 34-40 46-34M340 152c-2-26 8-38 18-40M316 152c-8-18 0-32 10-38" fill="none" stroke="#5d7a68" stroke-width="2"/>
+                <path d="M300 226l6-62h34l6 62z" fill="#2a352f"/>
+                <path d="M300 226l6-62h34l6 62z" fill="none" stroke="#3c4c42" stroke-width="1"/>
+              </g>
+              <!-- book -->
+              <g>
+                <rect x="196" y="196" width="86" height="16" rx="3" fill="#3a3324"/>
+                <rect x="200" y="180" width="78" height="16" rx="3" fill="#4a4130"/>
+                <rect x="204" y="164" width="70" height="16" rx="3" fill="#5a5040"/>
+              </g>
+              <g class="detections">
+                <g class="det" data-i="0">
+                  <rect x="80" y="124" width="92" height="96" rx="6" fill="none" stroke="#e8a34e" stroke-width="1.4"/>
+                  <rect x="80" y="104" width="62" height="20" rx="3" fill="#e8a34e"/>
+                  <text x="88" y="118.5" font-family="ui-monospace, monospace" font-size="11" fill="#1a1205">mug 0.94</text>
+                </g>
+                <g class="det" data-i="1">
+                  <rect x="286" y="140" width="66" height="88" rx="6" fill="none" stroke="#e8a34e" stroke-width="1.4"/>
+                  <rect x="286" y="120" width="62" height="20" rx="3" fill="#e8a34e"/>
+                  <text x="294" y="134.5" font-family="ui-monospace, monospace" font-size="11" fill="#1a1205">plant 0.88</text>
+                </g>
+                <g class="det" data-i="2">
+                  <rect x="190" y="158" width="98" height="60" rx="6" fill="none" stroke="#e8a34e" stroke-width="1.4"/>
+                  <rect x="190" y="138" width="56" height="20" rx="3" fill="#e8a34e"/>
+                  <text x="198" y="152.5" font-family="ui-monospace, monospace" font-size="11" fill="#1a1205">books 0.81</text>
+                </g>
+              </g>
+            </svg>
+            <div class="stage-foot"><span>3 regions, simulated scores</span><span class="see-state" id="seeState">scanning</span></div>
+          </div>
+        </article>
+
+        <!-- HEAR -->
+        <article class="cap-panel" id="p-hear" role="tabpanel" aria-labelledby="tab-hear" data-key="hear" hidden>
+          <div class="panel-copy">
+            <p class="panel-kicker">Audio</p>
+            <h3>Sound is sliced into spectra, <em>word by word</em>.</h3>
+            <p>Audio arrives as a waveform and leaves as short slices. The model learns which slices belong to which sounds, then writes the words in the order it hears them, which is why names and accents are the first things to wobble.</p>
+            <ul class="panel-facts">
+              <li>Good at: dictation, summarising, translation.</li>
+              <li>Weak at: rare names, bad rooms, two speakers at once.</li>
+            </ul>
+          </div>
+          <div class="panel-stage panel-stage--hear" data-demo="hear">
+            <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+            <p class="transcript" id="transcript" aria-live="polite"></p>
+            <div class="stage-foot"><span>16 kHz, simulated</span><span id="hearState">listening</span></div>
+          </div>
+        </article>
+
+        <!-- DRAW -->
+        <article class="cap-panel" id="p-draw" role="tabpanel" aria-labelledby="tab-draw" data-key="draw" hidden>
+          <div class="panel-copy">
+            <p class="panel-kicker">Image</p>
+            <h3>It starts with noise and <em>removes it</em>.</h3>
+            <p>Generation is subtraction. A field of static is stepped toward the prompt, a little at a time, until a picture is the least noisy thing left. The picture here is one such path, drawn with a flow field instead of a model.</p>
+            <ul class="panel-facts">
+              <li>Good at: texture, composition, style, speed.</li>
+              <li>Weak at: text, hands, exact counts, a real world.</li>
+            </ul>
+          </div>
+          <div class="panel-stage panel-stage--draw" data-demo="draw">
+            <canvas class="flow" id="flow" aria-hidden="true"></canvas>
+            <div class="flow-cap"><span>flow field</span><span id="drawState">9,000 steps</span></div>
+          </div>
+        </article>
+
+        <!-- THINK -->
+        <article class="cap-panel" id="p-think" role="tabpanel" aria-labelledby="tab-think" data-key="think" hidden>
+          <div class="panel-copy">
+            <p class="panel-kicker">Reasoning</p>
+            <h3>More steps, <em>fewer shortcuts</em>.</h3>
+            <p>Give it room to work and it splits a problem into smaller ones. That helps with arithmetic and badly worded questions, and it does not turn a guess into knowledge. A tidy chain can still be confidently wrong.</p>
+            <ul class="panel-facts">
+              <li>Good at: constraints, comparisons, multi step plans.</li>
+              <li>Weak at: knowing where a step quietly broke.</li>
+            </ul>
+          </div>
+          <div class="panel-stage panel-stage--think" data-demo="think">
+            <ol class="chain" id="chain">
+              <li class="chain-step" data-step="0"><span class="chain-mark">1</span><span class="chain-text">Cups per tray: 12. Trays: 3.</span></li>
+              <li class="chain-step" data-step="1"><span class="chain-mark">2</span><span class="chain-text">Cups in all: 12 × 3 = 36.</span></li>
+              <li class="chain-step" data-step="2"><span class="chain-mark">3</span><span class="chain-text">Cups already out: 7.</span></li>
+              <li class="chain-step" data-step="3"><span class="chain-mark">4</span><span class="chain-text">Left in trays: 36 − 7 = 29.</span></li>
+              <li class="chain-step chain-answer" data-step="4"><span class="chain-mark">✓</span><span class="chain-text">29 cups.</span></li>
+            </ol>
+            <div class="stage-foot"><span>a worked example</span><span id="thinkState">step 1 of 5</span></div>
+          </div>
+        </article>
+
+        <!-- ACT -->
+        <article class="cap-panel" id="p-act" role="tabpanel" aria-labelledby="tab-act" data-key="act" hidden>
+          <div class="panel-copy">
+            <p class="panel-kicker">Tools</p>
+            <h3>It can stop talking <em>and do something</em>.</h3>
+            <p>A model cannot browse by itself. Give it a tool and it can ask to search, then read, then answer with what came back. The useful part is the loop: call, read the result, decide what next, stop.</p>
+            <ul class="panel-facts">
+              <li>Good at: lookups, files, forms, small scripts.</li>
+              <li>Weak at: deciding which action is safe.</li>
+            </ul>
+          </div>
+          <div class="panel-stage panel-stage--act" data-demo="act">
+            <ol class="calls" id="calls">
+              <li data-call="0"><span class="call-kind">tool</span><span class="call-name">search("train times, Lisbon to Porto")</span><span class="call-status">queued</span></li>
+              <li data-call="1"><span class="call-kind">result</span><span class="call-name">3 departures before 10:00</span><span class="call-status">read</span></li>
+              <li data-call="2"><span class="call-kind">tool</span><span class="call-name">open(booking, seat map)</span><span class="call-status">queued</span></li>
+              <li data-call="3"><span class="call-kind">answer</span><span class="call-name">"08:10 works, window seat held"</span><span class="call-status">done</span></li>
+            </ol>
+            <div class="stage-foot"><span>4 steps, simulated</span><span id="actState">idle</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers" id="numbers" aria-labelledby="num-title">
+    <div class="section-head">
+      <p class="section-index" aria-hidden="true">02</p>
+      <h2 id="num-title">Why everything is counted</h2>
+      <p class="section-sub">A model reads tokens, not letters. Type here and watch the estimate roll. It is the one number on this page that is not decoration.</p>
+    </div>
+
+    <div class="counter" id="counter">
+      <label class="counter-label" for="counterInput">Type a sentence</label>
+      <input class="counter-input" id="counterInput" type="text" value="A calm interface is mostly restraint." autocomplete="off" spellcheck="false" />
+      <div class="counter-out" aria-live="polite">
+        <div class="odo-block">
+          <span class="odo" id="odo" aria-hidden="true"></span>
+          <span class="odo-sr" id="odoSr">12 tokens</span>
+          <span class="odo-label">tokens, roughly</span>
+        </div>
+        <div class="counter-side">
+          <p>Rule of thumb: about 4 characters per token in English. Code, names and other languages run longer.</p>
+          <p class="counter-note">An estimate for intuition, not a bill. The real tokenizer is exact and does not split on spaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section class="pipeline" id="pipeline" aria-labelledby="pipe-title">
+    <div class="section-head">
+      <p class="section-index" aria-hidden="true">03</p>
+      <h2 id="pipe-title">One reply, five moves</h2>
+      <p class="section-sub">A prompt is not a search. It is a short assembly line, and every part of it can lose something.</p>
+    </div>
+
+    <div class="pipe">
+      <div class="pipe-spine" aria-hidden="true"><span class="pipe-fill" id="pipeFill"></span></div>
+      <ol class="pipe-steps">
+        <li class="pipe-step" data-step="0">
+          <p class="pipe-num">01</p>
+          <h3>Tokens</h3>
+          <p>Your words become chunks. Spaces, punctuation and case can all end up inside a chunk, so the model never sees a tidy sentence.</p>
+        </li>
+        <li class="pipe-step" data-step="1">
+          <p class="pipe-num">02</p>
+          <h3>Attention</h3>
+          <p>Every chunk gets weighed against every other. That is where context lives, and where a long conversation starts to cost more than a short one.</p>
+        </li>
+        <li class="pipe-step" data-step="2">
+          <p class="pipe-num">03</p>
+          <h3>Sampling</h3>
+          <p>A probability spread turns into one choice. Lower temperature narrows the spread, which makes replies steadier and also flatter.</p>
+        </li>
+        <li class="pipe-step" data-step="3">
+          <p class="pipe-num">04</p>
+          <h3>Tools</h3>
+          <p>The reply can be a request to act instead of text. The result comes back as new context, and the loop runs again.</p>
+        </li>
+        <li class="pipe-step" data-step="4">
+          <p class="pipe-num">05</p>
+          <h3>Guardrails</h3>
+          <p>Policy, filters and your own checks decide what ships. This is the step that turns a fluent answer into one you can stand behind.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="play" id="play" aria-labelledby="play-title">
+    <div class="play-inner">
+      <p class="section-index" aria-hidden="true">04</p>
+      <h2 id="play-title" class="reveal-mask">Press the button. <em>Get a small machine dream.</em></h2>
+      <p class="play-sub">One canned sample, assembled in your tab from parts. Nothing is sent anywhere, which is also a fair description of most magic tricks.</p>
+      <div class="play-row">
+        <button class="btn btn-generate" id="generate" type="button">
+          <span class="gen-fill" aria-hidden="true"></span>
+          <span class="gen-label">Generate a sample</span>
+        </button>
+        <p class="gen-state" id="genState" aria-live="polite">Ready when you are.</p>
+      </div>
+      <figure class="gen-card" id="genCard" hidden>
+        <blockquote id="genText"></blockquote>
+        <figcaption>assembled locally from a fixed word list<span class="gen-seed" id="genSeed"></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- NOTE -->
+  <section class="note" id="note" aria-labelledby="note-title">
+    <div class="note-grid">
+      <div>
+        <p class="section-index" aria-hidden="true">05</p>
+        <h2 id="note-title">The honest note</h2>
+        <p>This is a showcase, not a product. There is no model behind any of it: the text, detections, transcript, drawing and tool calls are written into the page, so the site stays fast, free and readable with the network off.</p>
+        <p>What it does show is the shape of these systems: next token guesses, patch matching, spectra, noise removal, chains of steps and tool loops. Learn the shape and the marketing gets easier to read.</p>
+      </div>
+      <dl class="credits">
+        <div><dt>Motion</dt><dd>three.js point field, hand written CSS, canvas demos</dd></div>
+        <div><dt>Type</dt><dd>Instrument Serif, Geist</dd></div>
+        <div><dt>Built by</dt><dd>a quiet week and a text editor</dd></div>
+        <div><dt>Requests</dt><dd>none after load, fonts included</dd></div>
+      </dl>
+    </div>
+    <footer class="site-foot">
+      <p>Model Arcade, <span id="year">2026</span>. Demos are simulations, labels are honest, numbers are estimates.</p>
+      <a href="#top" class="to-top">Back to the top<span aria-hidden="true"> ↑</span></a>
+    </footer>
+  </section>
+</main>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
