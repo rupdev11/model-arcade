@@ -257,7 +257,7 @@ function initGenerate() {
     setText(parts.text, composeSample(seed));
     setText(parts.seed, `seed ${seed}`);
     setText(parts.label, "Generate another");
-    setText(parts.state, "Sample ready, nothing left your browser.");
+    setText(parts.state, "Sample ready. Press again for another.");
     if (parts.card) {
       parts.card.hidden = false;
       parts.card.classList.remove("is-in");

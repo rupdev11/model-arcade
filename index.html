@@ -4,22 +4,34 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Model Arcade · a calm tour of what AI models can do</title>
-<meta name="description" content="Text, sight, sound, drawing, reasoning, tools. A hands-on tour of what AI models actually do, with every demo drawn live in your browser. No API keys, no calls, nothing hidden." />
+<meta name="description" content="Six slow studies of what AI models do: writing, sight, sound, drawing, reasoning and tools, drawn live in the browser. A dark, living page about the space between the demo and the claim." />
 <meta name="color-scheme" content="dark" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Model Arcade" />
-<meta property="og:description" content="A calm tour of what AI models can do. Six live demos, drawn in your browser, no API calls." />
+<meta property="og:title" content="Model Arcade · six studies in machine behaviour" />
+<meta property="og:description" content="Six slow studies of what AI models do, drawn live in the browser. Language, sight, sound, and the limits in between." />
 <meta property="og:image" content="assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/futures.css" />
 </head>
 <body>
 <a class="skip" href="#capabilities">Skip to the demos</a>
 
 <div class="grain" aria-hidden="true"></div>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <p class="boot-eyebrow">signal 001</p>
+    <p class="boot-mark">model arcade</p>
+    <div class="boot-bar"><span id="bootFill"></span></div>
+    <p class="boot-line">calibrating the field · six studies</p>
+  </div>
+  <p class="boot-corner boot-corner--tl">webgl / live</p>
+  <p class="boot-corner boot-corner--br">2026</p>
+</div>
 
 <header class="site-head" id="head">
   <a class="mark" href="#top" aria-label="Model Arcade, back to top">
@@ -33,6 +45,8 @@
     <a href="#openai">OpenAI</a>
     <a href="#note">Note</a>
   </nav>
+  <span class="head-progress" aria-hidden="true"><span id="progressFill"></span></span>
+  <span class="head-pct" aria-hidden="true" id="readoutPct">0%</span>
   <a class="head-play" href="#play">
     <span>Play</span>
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -45,28 +59,36 @@
   <section class="hero" aria-labelledby="hero-title">
     <canvas class="hero-field" id="field" aria-hidden="true"></canvas>
     <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <ul class="hero-hud" aria-hidden="true">
+      <li><span class="hud-k">points</span><span class="hud-v" id="hudPoints">--</span></li>
+      <li><span class="hud-k">fps</span><span class="hud-v" id="hudFps">--</span></li>
+      <li><span class="hud-k">orbit</span><span class="hud-v" id="hudMorph">sphere</span></li>
+    </ul>
 
     <div class="hero-copy">
+      <p class="hero-kicker"><span class="kicker-tick" aria-hidden="true"></span>an interactive study in six parts</p>
       <h1 id="hero-title" class="decode" data-decode="What a model can do,">
         <span class="line">What a model can do,</span>
         <span class="line line-2"><em>and what it cannot.</em></span>
       </h1>
       <p class="lede">
-        Six small demos of language, sight, sound, drawing, reasoning and tool use.
-        Everything moves in your browser: no API keys, no requests, no curtain.
+        Language, sight, sound, drawing, reasoning, tools. Six slow studies of how
+        these systems behave, and the places they still fall short. Everything here
+        is drawn in the tab, frame by frame.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary magnetic" href="#capabilities">
           <span class="btn-label">Start the tour</span>
           <span class="btn-glow" aria-hidden="true"></span>
         </a>
-        <a class="btn-quiet" href="#note">Read the honest note</a>
+        <a class="btn-quiet" href="#note">Notes from the build</a>
       </div>
     </div>
 
     <div class="hero-foot">
-      <span class="scroll-hint"><span class="scroll-line" aria-hidden="true"></span>scroll to morph the field</span>
-      <span class="hero-meta">built with three.js, no framework</span>
+      <span class="scroll-hint"><span class="scroll-line" aria-hidden="true"></span>scroll to move the field</span>
+      <span class="hero-meta"><span class="meta-dot" aria-hidden="true"></span>field live · <span id="hudHeroPoints">--</span> points</span>
     </div>
   </section>
 
@@ -75,7 +97,7 @@
     <div class="section-head">
       <p class="section-index" aria-hidden="true">01</p>
       <h2 id="cap-title" class="reveal-mask">Six things, one habit</h2>
-      <p class="section-sub">Each tab runs a tiny simulation of a real capability. They are canned on purpose, so you can watch the shape of the behaviour without a bill attached.</p>
+      <p class="section-sub">Six small studies, one habit each. Watch the behaviour move; the marketing can wait.</p>
     </div>
 
     <div class="cap-shell">
@@ -102,6 +124,7 @@
             </ul>
           </div>
           <div class="panel-stage" data-demo="write">
+            <span class="corners" aria-hidden="true"></span>
             <div class="stage-chrome">
               <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
               <span class="chrome-title">completion, simulated</span>
@@ -123,6 +146,7 @@
             </ul>
           </div>
           <div class="panel-stage panel-stage--see" data-demo="see">
+            <span class="corners" aria-hidden="true"></span>
             <svg class="see-scene" viewBox="0 0 420 300" role="img" aria-label="A drawn desk scene with a mug, a plant and a book, with three detection boxes appearing over them">
               <defs>
                 <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="1">
@@ -189,6 +213,7 @@
             </ul>
           </div>
           <div class="panel-stage panel-stage--hear" data-demo="hear">
+            <span class="corners" aria-hidden="true"></span>
             <canvas class="wave" id="wave" aria-hidden="true"></canvas>
             <p class="transcript" id="transcript" aria-live="polite"></p>
             <div class="stage-foot"><span>16 kHz, simulated</span><span id="hearState">listening</span></div>
@@ -207,6 +232,7 @@
             </ul>
           </div>
           <div class="panel-stage panel-stage--draw" data-demo="draw">
+            <span class="corners" aria-hidden="true"></span>
             <canvas class="flow" id="flow" aria-hidden="true"></canvas>
             <div class="flow-cap"><span>flow field</span><span id="drawState">9,000 steps</span></div>
           </div>
@@ -224,6 +250,7 @@
             </ul>
           </div>
           <div class="panel-stage panel-stage--think" data-demo="think">
+            <span class="corners" aria-hidden="true"></span>
             <ol class="chain" id="chain">
               <li class="chain-step" data-step="0"><span class="chain-mark">1</span><span class="chain-text">Cups per tray: 12. Trays: 3.</span></li>
               <li class="chain-step" data-step="1"><span class="chain-mark">2</span><span class="chain-text">Cups in all: 12 × 3 = 36.</span></li>
@@ -247,6 +274,7 @@
             </ul>
           </div>
           <div class="panel-stage panel-stage--act" data-demo="act">
+            <span class="corners" aria-hidden="true"></span>
             <ol class="calls" id="calls">
               <li data-call="0"><span class="call-kind">tool</span><span class="call-name">search("train times, Lisbon to Porto")</span><span class="call-status">queued</span></li>
               <li data-call="1"><span class="call-kind">result</span><span class="call-name">3 departures before 10:00</span><span class="call-status">read</span></li>
@@ -265,10 +293,11 @@
     <div class="section-head">
       <p class="section-index" aria-hidden="true">02</p>
       <h2 id="num-title">Why everything is counted</h2>
-      <p class="section-sub">A model reads tokens, not letters. Type here and watch the estimate roll. It is the one number on this page that is not decoration.</p>
+      <p class="section-sub">A model reads in pieces, not letters. Type something and watch the estimate roll.</p>
     </div>
 
     <div class="counter" id="counter">
+      <span class="corners" aria-hidden="true"></span>
       <label class="counter-label" for="counterInput">Type a sentence</label>
       <input class="counter-input" id="counterInput" type="text" value="A calm interface is mostly restraint." autocomplete="off" spellcheck="false" />
       <div class="counter-out" aria-live="polite">
@@ -326,12 +355,19 @@
   </section>
 
 
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span>language</span><span>sight</span><span>sound</span><span>drawing</span><span>reasoning</span><span>tools</span>
+      <span>language</span><span>sight</span><span>sound</span><span>drawing</span><span>reasoning</span><span>tools</span>
+    </div>
+  </div>
+
   <!-- OPENAI MAP -->
   <section class="openai" id="openai" aria-labelledby="oa-title">
     <div class="section-head">
       <p class="section-index" aria-hidden="true">04</p>
       <h2 id="oa-title">The same six, in OpenAI terms</h2>
-      <p class="section-sub">If you are building on the OpenAI platform, each demo above has a real surface with a real name. Here is the map.</p>
+      <p class="section-sub">The same six, with the names you meet on the platform, for when you go and build.</p>
     </div>
 
     <ol class="oa-list">
@@ -373,15 +409,16 @@
       </li>
     </ol>
 
-    <p class="oa-note">Names come from OpenAI's platform documentation and are used descriptively. This page is not affiliated with OpenAI, and it sends them nothing. <a href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer">Open the docs</a></p>
+    <p class="oa-note">Names come from OpenAI's platform documentation, used descriptively. Not affiliated with them. <a href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer">The docs are worth a read</a></p>
   </section>
 
   <!-- PLAY -->
   <section class="play" id="play" aria-labelledby="play-title">
     <div class="play-inner">
+      <span class="corners" aria-hidden="true"></span>
       <p class="section-index" aria-hidden="true">05</p>
       <h2 id="play-title" class="reveal-mask">Press the button. <em>Get a small machine dream.</em></h2>
-      <p class="play-sub">One canned sample, assembled in your tab from parts. Nothing is sent anywhere, which is also a fair description of most magic tricks.</p>
+      <p class="play-sub">One sample, assembled from parts. Every press is a slightly different small machine dream.</p>
       <div class="play-row">
         <button class="btn btn-generate" id="generate" type="button">
           <span class="gen-fill" aria-hidden="true"></span>
@@ -391,7 +428,7 @@
       </div>
       <figure class="gen-card" id="genCard" hidden>
         <blockquote id="genText"></blockquote>
-        <figcaption>assembled locally from a fixed word list<span class="gen-seed" id="genSeed"></span></figcaption>
+        <figcaption>assembled from a fixed word list<span class="gen-seed" id="genSeed"></span></figcaption>
       </figure>
     </div>
   </section>
@@ -401,23 +438,25 @@
     <div class="note-grid">
       <div>
         <p class="section-index" aria-hidden="true">06</p>
-        <h2 id="note-title">The honest note</h2>
-        <p>This is a showcase, not a product. There is no model behind any of it: the text, detections, transcript, drawing and tool calls are written into the page, so the site stays fast, free and readable with the network off.</p>
-        <p>What it does show is the shape of these systems: next token guesses, patch matching, spectra, noise removal, chains of steps and tool loops. Learn the shape and the marketing gets easier to read.</p>
+        <h2 id="note-title">Notes from the build</h2>
+        <p>Model Arcade began with a simple question: what does it actually feel like when a model guesses a word, looks at a picture, listens to a room or reaches for a tool? Six studies later the answer was less impressive and far more interesting than the marketing.</p>
+        <p>Nothing here is a live model. The text, boxes, transcript, drawing and tool calls are built into the page, so what you are watching is the shape of the behaviour rather than a product demo. Learn the shape and the claims get much easier to read.</p>
       </div>
       <dl class="credits">
         <div><dt>Motion</dt><dd>three.js point field, hand written CSS, canvas demos</dd></div>
         <div><dt>Type</dt><dd>Instrument Serif, Geist</dd></div>
-        <div><dt>Built by</dt><dd>a quiet week and a text editor</dd></div>
-        <div><dt>Requests</dt><dd>none after load, fonts included</dd></div>
+        <div><dt>Built by</dt><dd>a quiet week, a text editor and a 1050 Ti</dd></div>
+        <div><dt>Frame</dt><dd>three.js point field, canvas studies, hand written CSS</dd></div>
       </dl>
     </div>
+    <p class="bigmark" aria-hidden="true">model<br />arcade</p>
     <footer class="site-foot">
-      <p>Model Arcade, <span id="year">2026</span>. Demos are simulations, labels are honest, numbers are estimates.</p>
+      <p>Model Arcade, <span id="year">2026</span>. Six studies in language, sight and the space between.</p>
       <a href="#top" class="to-top">Back to the top<span aria-hidden="true"> ↑</span></a>
     </footer>
   </section>
 </main>
+
 
 <script type="module" src="assets/js/main.js"></script>
 </body>

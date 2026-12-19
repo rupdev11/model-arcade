@@ -713,7 +713,7 @@ section { position: relative; }
 .odo { display: flex; gap: 1px; font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1; }
 .odo .digit {
   display: inline-block;
-  width: 0.58em;
+  width: 0.46em;
   height: 1em;
   overflow: hidden;
   position: relative;
@@ -908,8 +908,8 @@ section { position: relative; }
   .hero { padding-bottom: var(--s8); min-height: 92svh; }
   .hero-veil {
     background:
-      radial-gradient(80% 60% at 55% 34%, rgba(9, 12, 10, 0.35), rgba(9, 12, 10, 0.72) 62%, var(--bg) 88%),
-      linear-gradient(to right, rgba(9, 12, 10, 0.96), rgba(9, 12, 10, 0.7));
+      radial-gradient(78% 52% at 62% 34%, rgba(9, 12, 10, 0.2), rgba(9, 12, 10, 0.42) 66%, var(--bg) 92%),
+      linear-gradient(to bottom, rgba(9, 12, 10, 0.5), transparent 22%, rgba(9, 12, 10, 0.5) 42%, rgba(9, 12, 10, 0.88) 58%, var(--bg) 82%);
   }
   .hero-foot { position: relative; left: auto; right: auto; bottom: auto; margin-top: var(--s8); flex-wrap: wrap; }
   .hero-meta { display: none; }
