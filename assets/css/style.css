@@ -710,10 +710,10 @@ section { position: relative; }
   padding-top: var(--s4);
 }
 .odo-block { display: grid; gap: var(--s2); }
-.odo { display: flex; gap: 6px; font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1; }
+.odo { display: flex; gap: 1px; font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1; }
 .odo .digit {
   display: inline-block;
-  width: 0.62em;
+  width: 0.58em;
   height: 1em;
   overflow: hidden;
   position: relative;
@@ -766,7 +766,7 @@ section { position: relative; }
   align-items: baseline;
   padding-bottom: var(--s6);
   border-bottom: 1px solid var(--line);
-  opacity: 0.5;
+  opacity: 0.62;
   transition: opacity var(--d3) var(--ease-out);
 }
 .pipe-step:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -906,6 +906,11 @@ section { position: relative; }
   :root { --s10: 80px; }
   .head-nav { display: none; }
   .hero { padding-bottom: var(--s8); min-height: 92svh; }
+  .hero-veil {
+    background:
+      radial-gradient(80% 60% at 55% 34%, rgba(9, 12, 10, 0.35), rgba(9, 12, 10, 0.72) 62%, var(--bg) 88%),
+      linear-gradient(to right, rgba(9, 12, 10, 0.96), rgba(9, 12, 10, 0.7));
+  }
   .hero-foot { position: relative; left: auto; right: auto; bottom: auto; margin-top: var(--s8); flex-wrap: wrap; }
   .hero-meta { display: none; }
   .cap-panel { grid-template-columns: 1fr; gap: var(--s5); }
